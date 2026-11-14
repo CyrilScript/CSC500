@@ -1,0 +1,256 @@
+{
+  "run_date": "2026-11-14",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "CPU": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "timing": "perf_counter_ns, warm-up + 3 repeats, median per query"
+  },
+  "deterministic": [
+    {
+      "case": "Report 1 H2",
+      "expected_finish": "5",
+      "dp_finish": "5",
+      "pass": true
+    },
+    {
+      "case": "Report 1 H3",
+      "expected_finish": "12/5",
+      "dp_finish": "12/5",
+      "pass": true
+    },
+    {
+      "case": "Binding cap",
+      "expected_finish": "None",
+      "dp_finish": "None",
+      "pass": true
+    },
+    {
+      "case": "Insufficient hops",
+      "expected_finish": "None",
+      "dp_finish": "None",
+      "pass": true
+    },
+    {
+      "case": "Finish at event before drop",
+      "expected_finish": "2",
+      "dp_finish": "2",
+      "pass": true
+    },
+    {
+      "case": "Finish exactly at deadline",
+      "expected_finish": "3",
+      "dp_finish": "3",
+      "pass": true
+    },
+    {
+      "case": "Just beyond deadline",
+      "expected_finish": "None",
+      "dp_finish": "None",
+      "pass": true
+    },
+    {
+      "case": "All zero",
+      "expected_finish": "None",
+      "dp_finish": "None",
+      "pass": true
+    },
+    {
+      "case": "Disconnected",
+      "expected_finish": "None",
+      "dp_finish": "None",
+      "pass": true
+    },
+    {
+      "case": "Cannot bridge outage",
+      "expected_finish": "None",
+      "dp_finish": "None",
+      "pass": true
+    },
+    {
+      "case": "Supports multiple intervals",
+      "expected_finish": "3",
+      "dp_finish": "3",
+      "pass": true
+    },
+    {
+      "case": "Wait for capacity",
+      "expected_finish": "4",
+      "dp_finish": "4",
+      "pass": true
+    },
+    {
+      "case": "Cap limits positive result",
+      "expected_finish": "4",
+      "dp_finish": "4",
+      "pass": true
+    },
+    {
+      "case": "Tied diamond paths",
+      "expected_finish": "3",
+      "dp_finish": "3",
+      "pass": true
+    },
+    {
+      "case": "Cycles and excess H",
+      "expected_finish": "2",
+      "dp_finish": "2",
+      "pass": true
+    },
+    {
+      "case": "Nonzero earliest time",
+      "expected_finish": "11",
+      "dp_finish": "11",
+      "pass": true
+    }
+  ],
+  "cycle_unit_tests": 3,
+  "invalid_input_tests": 4,
+  "validation": {
+    "oracle_instances": 500,
+    "accepted": 144,
+    "mismatches": 0,
+    "monotonicity_assertions": 400,
+    "property_violations": 0
+  },
+  "pilot_summary": [
+    {
+      "n": 20,
+      "H": 4,
+      "requests": 50,
+      "accepted": 41,
+      "unconstrained_accepted": 46,
+      "acceptance_percent": 82.0,
+      "seed_acceptance_range": [
+        70.0,
+        90.0
+      ],
+      "jointly_accepted": 41,
+      "median_delay_percent": 0.0,
+      "max_delay_percent": 60.0,
+      "dp_median_ms": 1.2795605,
+      "dp_IQR_ms": [
+        1.19079125,
+        1.34880675
+      ],
+      "bfs_median_ms": 1.108488,
+      "unconstrained_median_ms": 5.379851
+    },
+    {
+      "n": 50,
+      "H": 2,
+      "requests": 50,
+      "accepted": 19,
+      "unconstrained_accepted": 48,
+      "acceptance_percent": 38.0,
+      "seed_acceptance_range": [
+        20.0,
+        50.0
+      ],
+      "jointly_accepted": 19,
+      "median_delay_percent": 0.0,
+      "max_delay_percent": 500.0,
+      "dp_median_ms": 1.74472,
+      "dp_IQR_ms": [
+        1.7230545,
+        1.81635525
+      ],
+      "bfs_median_ms": 2.2949155,
+      "unconstrained_median_ms": 33.7721315
+    },
+    {
+      "n": 50,
+      "H": 4,
+      "requests": 50,
+      "accepted": 40,
+      "unconstrained_accepted": 48,
+      "acceptance_percent": 80.0,
+      "seed_acceptance_range": [
+        70.0,
+        90.0
+      ],
+      "jointly_accepted": 40,
+      "median_delay_percent": 0.0,
+      "max_delay_percent": 233.33333333333334,
+      "dp_median_ms": 2.672346,
+      "dp_IQR_ms": [
+        2.5375692499999998,
+        2.8204624999999997
+      ],
+      "bfs_median_ms": 2.4460425,
+      "unconstrained_median_ms": 33.7721315
+    },
+    {
+      "n": 50,
+      "H": 6,
+      "requests": 50,
+      "accepted": 46,
+      "unconstrained_accepted": 48,
+      "acceptance_percent": 92.0,
+      "seed_acceptance_range": [
+        80.0,
+        100
+      ],
+      "jointly_accepted": 46,
+      "median_delay_percent": 0.0,
+      "max_delay_percent": 233.33333333333334,
+      "dp_median_ms": 3.806793,
+      "dp_IQR_ms": [
+        3.6892865,
+        4.071987
+      ],
+      "bfs_median_ms": 2.4959379999999998,
+      "unconstrained_median_ms": 33.7721315
+    },
+    {
+      "n": 100,
+      "H": 4,
+      "requests": 50,
+      "accepted": 16,
+      "unconstrained_accepted": 30,
+      "acceptance_percent": 32.0,
+      "seed_acceptance_range": [
+        20.0,
+        40.0
+      ],
+      "jointly_accepted": 16,
+      "median_delay_percent": 0.0,
+      "max_delay_percent": 200.0,
+      "dp_median_ms": 5.5989094999999995,
+      "dp_IQR_ms": [
+        5.2227685,
+        5.8647582499999995
+      ],
+      "bfs_median_ms": 5.024729000000001,
+      "unconstrained_median_ms": 151.826188
+    }
+  ],
+  "K_summary": [
+    {
+      "K": 1,
+      "windows": 1,
+      "requests": 15,
+      "median_ms": 0.08322
+    },
+    {
+      "K": 5,
+      "windows": 15,
+      "requests": 15,
+      "median_ms": 0.871926
+    },
+    {
+      "K": 10,
+      "windows": 55,
+      "requests": 15,
+      "median_ms": 2.796908
+    },
+    {
+      "K": 20,
+      "windows": 210,
+      "requests": 15,
+      "median_ms": 9.980002
+    }
+  ],
+  "source_sha256": "e6bd1a2e784c9046241a0729291c1950ce7e950246d64a27524ad50b2f17ee43"
+}

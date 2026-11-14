@@ -1,0 +1,17 @@
+case,expected_finish,dp_finish,pass
+Report 1 H2,5,5,TRUE
+Report 1 H3,5-Dec,5-Dec,TRUE
+Binding cap,None,None,TRUE
+Insufficient hops,None,None,TRUE
+Finish at event before drop,2,2,TRUE
+Finish exactly at deadline,3,3,TRUE
+Just beyond deadline,None,None,TRUE
+All zero,None,None,TRUE
+Disconnected,None,None,TRUE
+Cannot bridge outage,None,None,TRUE
+Supports multiple intervals,3,3,TRUE
+Wait for capacity,4,4,TRUE
+Cap limits positive result,4,4,TRUE
+Tied diamond paths,3,3,TRUE
+Cycles and excess H,2,2,TRUE
+Nonzero earliest time,11,11,TRUE
