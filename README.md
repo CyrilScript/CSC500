@@ -1,4 +1,4 @@
-# CSC 500 Progress Report 2 — Reproducibility Files
+# CSC 500 Progress Report 2 - Reproducibility Files
 
 AI-assisted reference implementation, prepared and executed **November 14, 2026**.
 
