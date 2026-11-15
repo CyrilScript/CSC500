@@ -1,0 +1,12 @@
+setting,seed_count,median_seed_paired_DP_over_BFS,bootstrap95_low,bootstrap95_high,interpretation
+default,10,1.6723011707826811,1.6034436187309673,1.9685682700386258,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+nodes_20,10,1.2692516966374428,1.1140306540954648,1.3908193106841216,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+nodes_100,10,1.9205150123108634,1.8182268870562561,1.9935552796129683,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+degree_8,10,1.471312011250612,1.2747161544117538,2.0860138614094987,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+background_0,10,1.2554585899913249,1.1674954372727293,1.337766974315197,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+background_100,10,1.7753185820714534,1.7191575665971637,1.9473659980492748,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+volume_50,10,1.3887496803195218,1.285505872275447,1.5554447856614089,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+volume_500,10,1.781696472706588,1.71831090975927,1.8647804849023584,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+hops_2,10,1.251235500101843,1.19280465530388,1.2682669156302695,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+hops_6,10,1.7256580584242913,1.5840737131109595,2.2537357328776855,ratio below 1 favors DP; bootstrap resamples whole seed summaries
+hops_unbounded,10,1.8373978497165302,1.6520629878445203,2.2994925915834576,ratio below 1 favors DP; bootstrap resamples whole seed summaries

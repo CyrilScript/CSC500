@@ -1,0 +1,177 @@
+{
+  "protocol": {
+    "settings": [
+      {
+        "name": "default",
+        "factor": "default",
+        "value": "default",
+        "n": 50,
+        "degree": 4,
+        "background": 25,
+        "volume": 200,
+        "hops": 4
+      },
+      {
+        "name": "nodes_20",
+        "factor": "nodes",
+        "value": "20",
+        "n": 20,
+        "degree": 4,
+        "background": 25,
+        "volume": 200,
+        "hops": 4
+      },
+      {
+        "name": "nodes_100",
+        "factor": "nodes",
+        "value": "100",
+        "n": 100,
+        "degree": 4,
+        "background": 25,
+        "volume": 200,
+        "hops": 4
+      },
+      {
+        "name": "degree_8",
+        "factor": "degree",
+        "value": "8",
+        "n": 50,
+        "degree": 8,
+        "background": 25,
+        "volume": 200,
+        "hops": 4
+      },
+      {
+        "name": "background_0",
+        "factor": "background",
+        "value": "0",
+        "n": 50,
+        "degree": 4,
+        "background": 0,
+        "volume": 200,
+        "hops": 4
+      },
+      {
+        "name": "background_100",
+        "factor": "background",
+        "value": "100",
+        "n": 50,
+        "degree": 4,
+        "background": 100,
+        "volume": 200,
+        "hops": 4
+      },
+      {
+        "name": "volume_50",
+        "factor": "volume",
+        "value": "50",
+        "n": 50,
+        "degree": 4,
+        "background": 25,
+        "volume": 50,
+        "hops": 4
+      },
+      {
+        "name": "volume_500",
+        "factor": "volume",
+        "value": "500",
+        "n": 50,
+        "degree": 4,
+        "background": 25,
+        "volume": 500,
+        "hops": 4
+      },
+      {
+        "name": "hops_2",
+        "factor": "hops",
+        "value": "2",
+        "n": 50,
+        "degree": 4,
+        "background": 25,
+        "volume": 200,
+        "hops": 2
+      },
+      {
+        "name": "hops_6",
+        "factor": "hops",
+        "value": "6",
+        "n": 50,
+        "degree": 4,
+        "background": 25,
+        "volume": 200,
+        "hops": 6
+      },
+      {
+        "name": "hops_unbounded",
+        "factor": "hops",
+        "value": "n-1",
+        "n": 50,
+        "degree": 4,
+        "background": 25,
+        "volume": 200,
+        "hops": 49
+      }
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "queries_per_setting_and_seed": 20,
+    "timed_repeats": 3,
+    "warmups": 1,
+    "memory_calls_per_query_method": 1,
+    "horizon": [
+      0,
+      100
+    ],
+    "Mmax": 20,
+    "physical_capacities": [
+      10,
+      20,
+      40
+    ],
+    "background_rates": [
+      5,
+      10,
+      20
+    ],
+    "background_durations": [
+      10,
+      20,
+      30
+    ],
+    "background_start_range": [
+      0,
+      89
+    ],
+    "background_attempt_limit": "max(100, 50 * target)",
+    "timed_scope": "solver only, check_inputs=False; generation, audits, and memory instrumentation excluded",
+    "memory_scope": "tracemalloc peak additional Python allocations during a warmed solver call; inputs already allocated",
+    "method_order": "cyclic rotations across seed, query, and timing repeat",
+    "source_sha256": {
+      "reference_experiment.py": "e6bd1a2e784c9046241a0729291c1950ce7e950246d64a27524ad50b2f17ee43",
+      "reservation_solver.py": "b1d46c2302dae744a601af779e5e43ed96c189991668c3d4408e41de5bc93ade",
+      "workloads.py": "2cdfd7bdce8d4182745700ff3aa923ee998f501aec10941dc4883bb6cc5bd009",
+      "full_evaluation.py": "926c25dc144ef4ebc0bcd209dfd38d1f372737a3cca71291c4d2b6092c9b25d9"
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpus": 9,
+    "processes": 1,
+    "started_utc": "2026-11-14T23:47:02.710732+00:00",
+    "gc_enabled": true
+  },
+  "pilot": false,
+  "base_repository_commit": "580d34e8296c5f1259665d8e4d3ecf02b32a0704"
+}

@@ -1,0 +1,141 @@
+# Experiment protocol and reproducibility
+
+## The full design
+
+The default is `n=50`, mean physical degree `4`, background target `25`, volume
+`D=200`, hop limit `H=4`, rate cap `Mmax=20`, and horizon `[0,100]`.
+
+Each setting below changes one factor. Defaults are counted once, so this is an
+**11-setting study**, not a full factorial product.
+
+| Setting | Change from the default |
+| --- | --- |
+| `default` | None |
+| `nodes_20` | 20 vertices |
+| `nodes_100` | 100 vertices |
+| `degree_8` | Mean physical degree 8 |
+| `background_0` | No background reservations |
+| `background_100` | 100 background reservations |
+| `volume_50` | Data volume 50 |
+| `volume_500` | Data volume 500 |
+| `hops_2` | At most 2 edges |
+| `hops_6` | At most 6 edges |
+| `hops_unbounded` | At most `n-1=49` edges |
+
+Every setting uses seeds **0–9** and **20 distinct ordered endpoint pairs** per
+seed. This gives 2,200 combinations of settings and requests. Three exact methods
+produce 6,600 measurement records. DP and BFS receive the same constrained
+request; the unconstrained DP receives the same request with only its hop bound
+relaxed. Timing repeats are not additional independent requests.
+
+## Generate physically feasible schedules
+
+For each topology seed, connect every vertex to an earlier vertex, then add
+unique random links to reach the specified mean degree. A physical link becomes
+two directed edges with equal initial capacities drawn from `{10,20,40}`.
+The two directions have independent reservable capacity. Shared links retain
+their initial capacity in the degree comparison.
+
+The background generator proposes distinct endpoints, an integer start in
+`0..89`, a duration from `{10,20,30}` clipped to the horizon, and a rate from
+`{5,10,20}`. It finds a supporting path over the entire proposed interval before
+subtracting any capacity. Failed proposals are counted. It attempts at most
+`max(100,50*target)` proposals, and records the realized number rather than
+pretending that a target was reached. In the recorded full run, every target was
+reached.
+
+Generation maintains a dense, 100-interval schedule because all background event
+times are integers. An independent audit rebuilds edge loads using event
+differences, checks conservation and nonnegative residual capacity, and verifies
+the compressed event matrix against the dense schedule. The solver itself uses
+the compressed events and exact fractional completion times.
+
+The 0/25/100 load settings share nested booking streams. Hop and volume settings
+reuse exactly the default schedule and endpoint pairs. Test queries are never
+committed, so one algorithm cannot alter another algorithm's workload.
+
+## Seeds and what is saved
+
+| Random stream | Seed rule |
+| --- | --- |
+| Physical links | `Random(seed)` |
+| Initial capacity of a physical link `(u,v)` | `Random("capacity\|seed\|min(u,v)\|max(u,v)")` |
+| Background reservation proposals | `Random(1000000 + seed)` |
+| Query endpoint pairs | `Random(500000 + seed)` |
+| Bootstrap resampling | `Random(7301)` |
+
+There are 40 physical graphs and 60 distinct frozen schedules. Each
+`workloads_seed_XX.json` stores physical capacities, accepted background bookings,
+realized event count `K`, utilization, attempts, and a checksum of the normalized
+schedule. These records can be independently reconstructed without trusting the
+generator's random stream.
+
+## Timing and memory
+
+Each method receives one warm-up per request. Three timed calls follow, with
+method order rotated across seeds, queries, and repeats. The per-request runtime
+is their median, measured by `perf_counter_ns`. Input generation, normalization,
+validation, and memory tracing are outside the timed region. Window updates,
+algorithm-specific structures, path search, reconstruction, and rational
+arithmetic are inside it. Inputs are already validated and immutable.
+
+Memory comes from **one separate warmed call per request and method**. Python's
+`tracemalloc` starts immediately before that call and stops immediately after it.
+The recorded peak is additional traced Python allocations; it excludes the
+already constructed input matrix and is not total process RAM or RSS. BFS builds
+an adjacency list inside each solver call. Caching shared preprocessing could
+change the relative timing and allocation results.
+
+The full run therefore contains 19,800 timed calls, 6,600 separate memory calls,
+and 6,600 warm-ups. It uses one process. Reproduced clock times may differ with
+hardware, Python version, scheduling, and system load.
+
+## Summaries and uncertainty
+
+- Acceptance includes all 200 requests in a setting.
+- Completion penalty is `100*(constrained_finish-unconstrained_finish)/unconstrained_finish`
+  on jointly accepted requests. All experiment horizons start at zero. Rejected
+  cases are reported separately and are never assigned a zero penalty.
+- Runtime and peak allocations are summarized over all requests, including
+  rejected requests. Runtime IQR is the 25th–75th percentile interval of
+  per-request medians.
+- Selected rate, hops, and completion time are conditional on acceptance.
+  Comparing changing accepted subsets does not establish a paired improvement.
+- For paired runtime uncertainty, form DP/BFS runtime ratios for matched queries,
+  take their median within each seed, then bootstrap the median of the ten seed
+  summaries using 5,000 resamples. The percentile interval is exploratory with
+  only ten clusters. It is not a claim about every possible network. The general
+  resampling principle is described by [Efron (1979)](https://doi.org/10.1214/aos/1176344552).
+
+## Run and check
+
+From the repository root, with Python 3.12:
+
+```bash
+python -m unittest discover -s tests -v
+python full_evaluation.py --mode pilot --out reproduced_pilot
+python full_evaluation.py --mode full --out reproduced_results
+python tools/verify_results.py --results reproduced_results
+```
+
+The pilot uses one seed and two queries per setting only to estimate cost. The
+recorded full evaluation retains all ten seeds and twenty queries.
+
+The full runner writes one completed CSV per seed and can resume completed seeds
+when rerun with the same output directory and matching source/protocol. An
+interrupted seed is recomputed. A changed source/protocol requires another output
+directory. To rebuild tables from recorded measurements without repeating timings:
+
+```bash
+python full_evaluation.py --mode summarize --out results/full_2026-11-14
+```
+
+## Boundaries of the evidence
+
+The workloads are synthetic and reproducible, not operational network traces.
+Their capped capacities have at most four positive levels `{5,10,15,20}`, which
+can favor threshold search. Background load also changes `K`, so the load sweep
+does not isolate event-count complexity. Shared virtual CPU measurements and
+Python allocation tracing do not establish production performance. The code
+models no setup delay, uncertain capacity, interrupted transfers, variable-rate
+transfers, or competing newly admitted queries.

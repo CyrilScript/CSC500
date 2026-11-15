@@ -1,0 +1,12 @@
+{
+  "source_hashes_checked": 4,
+  "independently_rebuilt_schedules": 60,
+  "recorded_reservations_checked": 6600,
+  "accepted_reservations_checked": 6213,
+  "paired_load_monotonicity_assertions": 400,
+  "measurement_rows": 6600,
+  "request_setting_combinations": 2200,
+  "agreement_and_lower_bound_assertions": 4400,
+  "paired_monotonicity_assertions": 1000,
+  "violations": 0
+}

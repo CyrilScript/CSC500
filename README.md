@@ -1,46 +1,100 @@
-# CSC 500 Progress Report 2 - Reproducibility Files
+# Earliest Completion Network Reservation with a Maximum Hop Constraint
 
-AI-assisted reference implementation, prepared and executed **November 14, 2026**.
+CSC 500 research project on transferring a fixed amount of data as early as
+possible while limiting the route to at most `H` edges. Each transfer reserves
+one fixed path at one constant rate. Available capacity changes over time
+because of existing reservations.
 
-Python **3.12.14**, standard library only. No installation is required.
+This repository contains the reference prototype, completed experiment pipeline,
+recorded results, and supporting explanations. AI assistance is described in
+[AI_USE.md](AI_USE.md).
 
-## Quick start
+## Start here
 
-Run from this folder:
+Use **Python 3.12** from the repository root. Solvers, experiments, tests, and
+verification use only the standard library; no package installation is needed.
+Run normally, without `-O`, so validation assertions stay enabled.
 
 ```bash
-python reference_experiment.py --out reproduced_results
+# Check the implementation and workload generator.
+python -m unittest discover -s tests -v
+
+# Audit source hashes, archived workloads, and recorded answers.
+python tools/verify_results.py --results results/full_2026-11-14
+
+# Estimate runtime on your computer, then reproduce the full study.
+python full_evaluation.py --mode pilot --out reproduced_pilot
+python full_evaluation.py --mode full --out reproduced_results
 ```
 
-The run performs the targeted tests and independent oracle comparisons before the timing pilot.
+The full run keeps **11 settings × 10 seeds × 20 requests = 2,200 combinations**.
+Three methods produce 6,600 measurement records. The recorded workspace run took
+about 2 minutes 17 seconds; other computers and seeds can differ. The timing
+pilot estimates cost and does not replace part of the full study.
 
-- Do not use `python -O`. This reference runner uses assertions.
-- Numerical outcomes are exact `Fraction`s. Only CSV presentation uses floats.
-- Timings depend on hardware and system load and are not expected to match exactly.
-- The report uses the original `results.json` and CSV files in this archive.
+## Understand the methods
 
-## Files
-
-| File | Role |
+| Method | What it does |
 | --- | --- |
-| `reference_experiment.py` | Source for the solver, oracle, tests, generators, and timings |
-| `results.json` | Environment, exact test summary, and aggregate pilot data |
-| `pilot.csv` | 250 constrained settings, 150 unique base requests |
-| `K_pilot.csv` | 60 settings, fixed graphs and endpoints across *K* |
-| `deterministic.csv` | 16 expected-outcome validation cases |
+| Hop-layer DP | Tracks the best bottleneck separately for each allowed hop count. |
+| Threshold/BFS | Searches candidate rates and uses BFS to check the hop bound. |
+| Unconstrained baseline | Runs DP with `H=n-1`, giving a completion lower bound. |
 
-## Experiment protocol
+Both constrained methods are exact under the stated model and use the same
+event windows, capped capacities, and safe pruning. An independent small-graph
+oracle checks correctness using a different path-and-time search.
 
-- **Topology and capacity RNG:** `Random(seed)`, seeds 0 through 4.
-- **Query RNG:** `Random(seed + 500000)`, separate from capacity generation.
-- The 50-node *H* sweep reuses identical queries and schedules for *H* = 2, 4, 6.
-- Each timed method receives one warm-up and three repeats per setting.
-- DP/BFS order alternates with `(seed + query)` parity.
-- The unconstrained solver uses *H* = *n* − 1 and is computed once per base query.
-- All schedules are frozen. Test requests are never committed.
-- The *K* sweep keeps topology and endpoints fixed but changes the capacity sequence.
-- No background-reservation generator is claimed as completed.
+`D` is the total data volume; `Mmax` is the request's rate cap; `M` is the
+selected rate; `H` limits edges; and `K` counts elementary capacity intervals.
+For example, volume 200 at rate 10 takes 20 time units.
 
-## Before submission
+## What the completed study found
 
-Review the source and proof, reproduce the numerical results, and ensure the report’s AI-use disclosure matches the course permissions.
+- The constrained methods agreed on all 2,200 cases. The 500-instance independent
+  oracle comparison and 16 targeted cases also passed.
+- Default acceptance was **194/200** with `H=4`, versus **200/200** without an
+  active hop bound. At `H=2`, acceptance was **71/200**.
+- Threshold/BFS had lower median runtime in all 11 settings. DP used less
+  additional traced Python heap memory in this implementation. These findings
+  depend on the workload and implementation.
+
+See the [complete results](results/full_2026-11-14/README.md) for all settings,
+plots, uncertainty summaries, and limitations.
+
+## Find the code and explanations
+
+| File or folder | Purpose |
+| --- | --- |
+| `reservation_solver.py` | Refined exact DP and threshold/BFS solvers. |
+| `workloads.py` | Feasible background reservations and independent capacity audits. |
+| `full_evaluation.py` | Timing pilot, full study, checkpoints, and summaries. |
+| `tests/` | Oracle, boundary, pruning, conservation, and design checks. |
+| `tools/verify_results.py` | Rebuilds schedules and checks recorded reservations. |
+| `tools/analyze_results.py` | Paired-cohort analysis and untimed window diagnostics. |
+| [Algorithm explanation](docs/ALGORITHM.md) | Steps, correctness reasoning, and bounds. |
+| [Experiment protocol](docs/EXPERIMENTS.md) | Factor ranges, seeds, measurements, and reproduction. |
+| [Updated Report 2](reports/progress_report_2.md) | Report content, also delivered as a Word document. |
+
+The unchanged `reference_experiment.py` and root-level `results.json`,
+`pilot.csv`, `K_pilot.csv`, and `deterministic.csv` preserve the **initial pilot**.
+The full study is under `results/full_2026-11-14/`, with separate hashes and records.
+
+Optional figure and Word-report rebuild tools need the packages pinned in
+`requirements-report.txt`. The main experiment pipeline does not need them:
+
+```bash
+python -m pip install -r requirements-report.txt
+python tools/plot_results.py --results results/full_2026-11-14
+python tools/build_report.py --output generated/CSC500_Progress2_Report_Cyril_Mmojekwu.docx
+```
+
+## Scope
+
+Existing reservations and capacities are known. The model excludes setup and
+propagation delays, uncertain capacity, paused transfers, changing routes or
+rates, and jointly admitting competing new queries. Workloads are synthetic.
+Memory measures additional Python allocations during a call, not total RAM.
+
+See [Balman et al.](https://doi.org/10.1109/SC.2010.4) for the reservation model.
+This project adapts event-based reservation to explicit hop enforcement and
+studies the tradeoffs; it does not claim that hop limits or DP are new.

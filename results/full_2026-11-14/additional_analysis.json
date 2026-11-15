@@ -1,0 +1,65 @@
+{
+  "shared_accepted_cohort": [
+    {
+      "H": 2,
+      "common_accepted_requests": 71,
+      "mean_finish": 15.915492957746478,
+      "median_finish": 10.0
+    },
+    {
+      "H": 4,
+      "common_accepted_requests": 71,
+      "mean_finish": 11.737089201877934,
+      "median_finish": 10.0
+    },
+    {
+      "H": 6,
+      "common_accepted_requests": 71,
+      "mean_finish": 10.985915492957746,
+      "median_finish": 10.0
+    },
+    {
+      "H": 49,
+      "common_accepted_requests": 71,
+      "mean_finish": 10.985915492957746,
+      "median_finish": 10.0
+    }
+  ],
+  "window_diagnostics": [
+    {
+      "H": 2,
+      "requests": 200,
+      "median_windows": 37.0,
+      "mean_windows": 27.96,
+      "max_windows": 48
+    },
+    {
+      "H": 4,
+      "requests": 200,
+      "median_windows": 5.0,
+      "mean_windows": 7.535,
+      "max_windows": 75
+    },
+    {
+      "H": 6,
+      "requests": 200,
+      "median_windows": 3.0,
+      "mean_windows": 4.715,
+      "max_windows": 27
+    },
+    {
+      "H": 49,
+      "requests": 200,
+      "median_windows": 3.0,
+      "mean_windows": 4.265,
+      "max_windows": 17
+    }
+  ],
+  "positive_capped_capacity_levels": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "note": "Diagnostics rerun the same numerical queries without timing them; measured runtimes are unchanged."
+}

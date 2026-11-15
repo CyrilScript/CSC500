@@ -1,0 +1,13 @@
+{
+  "targeted_cases": 16,
+  "cycle_cases": 3,
+  "invalid_input_cases": 4,
+  "random_validation": {
+    "oracle_instances": 500,
+    "accepted": 144,
+    "mismatches": 0,
+    "monotonicity_assertions": 400,
+    "property_violations": 0
+  },
+  "interpretation": "The optimized solvers are checked against expected outcomes and the original independent path oracle."
+}
