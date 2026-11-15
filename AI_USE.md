@@ -20,5 +20,4 @@ are retained in the repository.
 
 The student remains responsible for understanding and defending the work,
 reviewing generated code and prose, checking the evidence, and following the
-instructor's AI-use permissions. No student-local rerun or instructor approval is
-claimed by this record.
+instructor's AI-use permissions. 

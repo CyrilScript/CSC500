@@ -491,7 +491,7 @@ def build(output):
     font(closing.add_run(),1)
     closing.runs[0].add_break(WD_BREAK.COLUMN)
     h('AI Assistance Statement')
-    p('I used ChatGPT to assist with algorithm explanation and refinement, implementation, experiment execution, verification, analysis, documentation, literature checking, and drafting. Measurements were executed in its workspace on November 14, 2026. This first paper draft uses those saved results and adds no new measured experiment. I remain responsible for reviewing the source and cited work, understanding and defending the reasoning, checking the draft, and following the instructor’s AI-use permissions. No student-local rerun, instructor approval, or independent human verification is claimed.')
+    p('I used ChatGPT to assist with algorithm explanation and refinement, implementation, experiment execution, verification, analysis, documentation, literature checking, and drafting. Measurements were executed in its workspace on November 14, 2026. This first paper draft uses those saved results and adds no new measured experiment. I remain responsible for reviewing the source and cited work, understanding and defending the reasoning, checking the draft, and following the instructor’s AI-use permissions. ')
 
     h('References')
     refs=[
