@@ -74,6 +74,7 @@ plots, uncertainty summaries, and limitations.
 | [Algorithm explanation](docs/ALGORITHM.md) | Steps, correctness reasoning, and bounds. |
 | [Experiment protocol](docs/EXPERIMENTS.md) | Factor ranges, seeds, measurements, and reproduction. |
 | [Updated Report 2](reports/progress_report_2.md) | Report content, also delivered as a Word document. |
+| [First research-paper draft](reports/research_paper_draft.md) | IEEE-style paper based on the frozen full study, also delivered in Word. |
 
 The unchanged `reference_experiment.py` and root-level `results.json`,
 `pilot.csv`, `K_pilot.csv`, and `deterministic.csv` preserve the **initial pilot**.
@@ -86,7 +87,14 @@ Optional figure and Word-report rebuild tools need the packages pinned in
 python -m pip install -r requirements-report.txt
 python tools/plot_results.py --results results/full_2026-11-14
 python tools/build_report.py --output generated/CSC500_Progress2_Report_Cyril_Mmojekwu.docx
+python tools/build_paper.py --output generated/CSC500_Research_Paper_Draft_Cyril_Mmojekwu.docx
 ```
+
+The paper builder checks the archived source hashes, reads the saved results,
+and regenerates its three figures. It does not run new experiments. The draft
+includes related work, both algorithms, correctness reasoning, all eleven
+settings, limitations, and an AI-use statement. Instructor feedback and the
+course's final submission instructions still govern the final version.
 
 ## Scope
 
