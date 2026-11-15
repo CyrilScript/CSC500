@@ -1,0 +1,620 @@
+{
+  "timed": [
+    {
+      "experiment": "hops",
+      "setting": "H=2",
+      "requests": 200,
+      "accepted": 71,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 34,
+      "K_max": 45,
+      "K_median": 40.0,
+      "realized_background_min": 25,
+      "mean_utilization": 0.0409322,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 37.0,
+      "max_windows_examined": 48,
+      "median_possible_windows": 820.0,
+      "dp_median_ms": 0.6632750000000001,
+      "bfs_median_ms": 0.5774155000000001,
+      "dp_frontier_median_ms": 0.39634749999999996,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.0981497623578635,
+          "seed_min": 1.0424515771960154,
+          "seed_max": 1.1334000310452885
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 0.7138082220721375,
+          "seed_min": 0.6742984983765818,
+          "seed_max": 0.771000336712468
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.6574549402628823,
+          "seed_min": 0.6253623295986835,
+          "seed_max": 0.6990609790844821
+        }
+      }
+    },
+    {
+      "experiment": "hops",
+      "setting": "H=49",
+      "requests": 200,
+      "accepted": 200,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 34,
+      "K_max": 45,
+      "K_median": 40.0,
+      "realized_background_min": 25,
+      "mean_utilization": 0.0409322,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 3.0,
+      "max_windows_examined": 17,
+      "median_possible_windows": 820.0,
+      "dp_median_ms": 0.148423,
+      "bfs_median_ms": 0.0992735,
+      "dp_frontier_median_ms": 0.11314199999999999,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.5111136741344322,
+          "seed_min": 1.195603537870901,
+          "seed_max": 1.817008941370212
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 1.0826410002396942,
+          "seed_min": 1.0162259574998025,
+          "seed_max": 1.205183000111276
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.7814424805772008,
+          "seed_min": 0.6175399664215774,
+          "seed_max": 0.8912227607214762
+        }
+      }
+    },
+    {
+      "experiment": "rate_levels",
+      "setting": "coarse rates, Mmax=20 (main default)",
+      "requests": 200,
+      "accepted": 194,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 34,
+      "K_max": 45,
+      "K_median": 40.0,
+      "realized_background_min": 25,
+      "mean_utilization": 0.0409322,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 5.0,
+      "max_windows_examined": 75,
+      "median_possible_windows": 820.0,
+      "dp_median_ms": 0.2076175,
+      "bfs_median_ms": 0.129028,
+      "dp_frontier_median_ms": 0.1517905,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.311134115397984,
+          "seed_min": 1.2002259512653373,
+          "seed_max": 1.7093567668315837
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 1.0163549939498155,
+          "seed_min": 0.9303878122743526,
+          "seed_max": 1.23247359583397
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.7789586942143901,
+          "seed_min": 0.7162292419554026,
+          "seed_max": 0.8648089073331187
+        }
+      }
+    },
+    {
+      "experiment": "rate_levels",
+      "setting": "fine rates, Mmax=20",
+      "requests": 200,
+      "accepted": 194,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 33,
+      "K_max": 42,
+      "K_median": 38.5,
+      "realized_background_min": 25,
+      "mean_utilization": 0.0284116,
+      "capped_levels_min": 18,
+      "capped_levels_max": 20,
+      "median_windows_examined": 3.0,
+      "max_windows_examined": 42,
+      "median_possible_windows": 760.5,
+      "dp_median_ms": 0.103164,
+      "bfs_median_ms": 0.0986245,
+      "dp_frontier_median_ms": 0.0888215,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 0.9623683868392388,
+          "seed_min": 0.7968468772296929,
+          "seed_max": 1.0969473489309025
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 0.8288992571187286,
+          "seed_min": 0.7573035343400836,
+          "seed_max": 0.9703362505053654
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.8512089501718016,
+          "seed_min": 0.7307893635068361,
+          "seed_max": 1.0969035033336727
+        }
+      }
+    },
+    {
+      "experiment": "rate_levels",
+      "setting": "fine rates, Mmax=40",
+      "requests": 200,
+      "accepted": 194,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 33,
+      "K_max": 42,
+      "K_median": 38.5,
+      "realized_background_min": 25,
+      "mean_utilization": 0.0284116,
+      "capped_levels_min": 38,
+      "capped_levels_max": 40,
+      "median_windows_examined": 3.0,
+      "max_windows_examined": 42,
+      "median_possible_windows": 760.5,
+      "dp_median_ms": 0.158919,
+      "bfs_median_ms": 0.1358695,
+      "dp_frontier_median_ms": 0.12474350000000001,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.0242817442369265,
+          "seed_min": 0.9368562755481673,
+          "seed_max": 1.2845308854712014
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 0.9611406725419611,
+          "seed_min": 0.7358454894373316,
+          "seed_max": 1.0358465467628966
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.8574316118011882,
+          "seed_min": 0.7268704831291365,
+          "seed_max": 1.0048011599587985
+        }
+      }
+    },
+    {
+      "experiment": "events",
+      "setting": "start step 10",
+      "requests": 200,
+      "accepted": 194,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 10,
+      "K_max": 10,
+      "K_median": 10.0,
+      "realized_background_min": 100,
+      "mean_utilization": 0.161342,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 1.0,
+      "max_windows_examined": 16,
+      "median_possible_windows": 55.0,
+      "dp_median_ms": 0.070819,
+      "bfs_median_ms": 0.061841499999999994,
+      "dp_frontier_median_ms": 0.0654065,
+      "unpruned_dp_requests": 50,
+      "unpruned_dp_median_ms": 2.4973295,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.121476844676566,
+          "seed_min": 0.9713276749766695,
+          "seed_max": 1.3219685113435757
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 1.0034179228297404,
+          "seed_min": 0.9341853539220834,
+          "seed_max": 1.1213856288786732
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.937458423525775,
+          "seed_min": 0.8497450555955448,
+          "seed_max": 1.0314249699200735
+        }
+      }
+    },
+    {
+      "experiment": "events",
+      "setting": "start step 5",
+      "requests": 200,
+      "accepted": 192,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 19,
+      "K_max": 20,
+      "K_median": 20.0,
+      "realized_background_min": 100,
+      "mean_utilization": 0.17071340000000002,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 2.0,
+      "max_windows_examined": 42,
+      "median_possible_windows": 210.0,
+      "dp_median_ms": 0.1316455,
+      "bfs_median_ms": 0.103034,
+      "dp_frontier_median_ms": 0.11210049999999999,
+      "unpruned_dp_requests": 50,
+      "unpruned_dp_median_ms": 9.017869000000001,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.4139062895692123,
+          "seed_min": 1.0646157510415275,
+          "seed_max": 1.510205437551649
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 1.075833158853738,
+          "seed_min": 0.876045477839013,
+          "seed_max": 1.2139956495472835
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.7980031277946217,
+          "seed_min": 0.7403002769784197,
+          "seed_max": 0.9469220137348098
+        }
+      }
+    },
+    {
+      "experiment": "events",
+      "setting": "start step 2",
+      "requests": 200,
+      "accepted": 194,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 47,
+      "K_max": 50,
+      "K_median": 48.5,
+      "realized_background_min": 100,
+      "mean_utilization": 0.1630078,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 7.0,
+      "max_windows_examined": 84,
+      "median_possible_windows": 1200.5,
+      "dp_median_ms": 0.3419295,
+      "bfs_median_ms": 0.244341,
+      "dp_frontier_median_ms": 0.27166049999999997,
+      "unpruned_dp_requests": 50,
+      "unpruned_dp_median_ms": 50.5755915,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.454713310040095,
+          "seed_min": 1.213150216600634,
+          "seed_max": 1.6587688327315089
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 1.0252150979472665,
+          "seed_min": 0.8406708483140383,
+          "seed_max": 1.2043353702663464
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.7412371921639693,
+          "seed_min": 0.7008614952417284,
+          "seed_max": 0.7437006636017643
+        }
+      }
+    },
+    {
+      "experiment": "events",
+      "setting": "start step 1",
+      "requests": 200,
+      "accepted": 192,
+      "n": 50,
+      "m_min": 200,
+      "m_max": 200,
+      "K_min": 80,
+      "K_max": 90,
+      "K_median": 83.0,
+      "realized_background_min": 100,
+      "mean_utilization": 0.1618417,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 9.0,
+      "max_windows_examined": 576,
+      "median_possible_windows": 3486.0,
+      "dp_median_ms": 0.40949250000000004,
+      "bfs_median_ms": 0.282432,
+      "dp_frontier_median_ms": 0.2861035,
+      "unpruned_dp_requests": 50,
+      "unpruned_dp_median_ms": 144.758547,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.381621729673146,
+          "seed_min": 1.2440560294557983,
+          "seed_max": 1.5385068286304548
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 0.9827355021054632,
+          "seed_min": 0.9089067183859085,
+          "seed_max": 1.1336262381809865
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.7079838956132307,
+          "seed_min": 0.6629021927090223,
+          "seed_max": 0.7366358122870802
+        }
+      }
+    },
+    {
+      "experiment": "scale",
+      "setting": "n=100",
+      "requests": 200,
+      "accepted": 171,
+      "n": 100,
+      "m_min": 400,
+      "m_max": 400,
+      "K_min": 35,
+      "K_max": 43,
+      "K_median": 41.0,
+      "realized_background_min": 25,
+      "mean_utilization": 0.0273058,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 7.0,
+      "max_windows_examined": 65,
+      "median_possible_windows": 861.0,
+      "dp_median_ms": 0.5963355,
+      "bfs_median_ms": 0.3248245,
+      "dp_frontier_median_ms": 0.3714445,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.54021461582496,
+          "seed_min": 1.4102339439552614,
+          "seed_max": 1.7771892363592992
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 1.0065827802009433,
+          "seed_min": 0.8974373658677495,
+          "seed_max": 1.168194493021223
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.6471095983146641,
+          "seed_min": 0.6216252853200244,
+          "seed_max": 0.7378014624760503
+        }
+      }
+    },
+    {
+      "experiment": "scale",
+      "setting": "n=200",
+      "requests": 200,
+      "accepted": 131,
+      "n": 200,
+      "m_min": 800,
+      "m_max": 800,
+      "K_min": 36,
+      "K_max": 43,
+      "K_median": 40.0,
+      "realized_background_min": 25,
+      "mean_utilization": 0.01361,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 10.0,
+      "max_windows_examined": 55,
+      "median_possible_windows": 820.0,
+      "dp_median_ms": 1.6686665,
+      "bfs_median_ms": 0.781118,
+      "dp_frontier_median_ms": 0.8861535,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 1.7787043550714672,
+          "seed_min": 1.5681709907319104,
+          "seed_max": 1.9222199491680971
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 0.9339423534137175,
+          "seed_min": 0.7527991328760095,
+          "seed_max": 1.0847439490196855
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.5454147050130616,
+          "seed_min": 0.4921119645418226,
+          "seed_max": 0.6000608353799477
+        }
+      }
+    },
+    {
+      "experiment": "scale",
+      "setting": "n=400",
+      "requests": 200,
+      "accepted": 94,
+      "n": 400,
+      "m_min": 1600,
+      "m_max": 1600,
+      "K_min": 36,
+      "K_max": 43,
+      "K_median": 40.5,
+      "realized_background_min": 25,
+      "mean_utilization": 0.0082284,
+      "capped_levels_min": 4,
+      "capped_levels_max": 4,
+      "median_windows_examined": 36.0,
+      "max_windows_examined": 43,
+      "median_possible_windows": 840.5,
+      "dp_median_ms": 9.2262795,
+      "bfs_median_ms": 4.019768,
+      "dp_frontier_median_ms": 2.7261715,
+      "unpruned_dp_requests": 0,
+      "unpruned_dp_median_ms": null,
+      "paired_ratios": {
+        "dp_over_bfs": {
+          "median_of_seed_medians": 2.180581723110601,
+          "seed_min": 1.8528714296208433,
+          "seed_max": 2.3342549176829492
+        },
+        "frontier_over_bfs": {
+          "median_of_seed_medians": 0.7947329172214057,
+          "seed_min": 0.6868810928048843,
+          "seed_max": 0.9617570755567026
+        },
+        "frontier_over_dp": {
+          "median_of_seed_medians": 0.3953155480877155,
+          "seed_min": 0.35771594623051195,
+          "seed_max": 0.42957467373221847
+        }
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "setting": "H=2",
+      "requests": 200,
+      "exact_accepted": 71,
+      "median_nodes_within_H": 17.0,
+      "n": 50,
+      "filter": {
+        "returned": 71,
+        "valid_within_H": 52,
+        "too_long": 19,
+        "too_long_but_exact_feasible": 19,
+        "too_long_and_exact_infeasible": 0,
+        "valid_and_optimal": 52
+      },
+      "widest": {
+        "returned": 200,
+        "valid_within_H": 46,
+        "too_long": 154,
+        "too_long_but_exact_feasible": 25,
+        "too_long_and_exact_infeasible": 129,
+        "valid_and_optimal": 46
+      }
+    },
+    {
+      "setting": "H=4",
+      "requests": 200,
+      "exact_accepted": 194,
+      "median_nodes_within_H": 49.0,
+      "n": 50,
+      "filter": {
+        "returned": 194,
+        "valid_within_H": 140,
+        "too_long": 54,
+        "too_long_but_exact_feasible": 54,
+        "too_long_and_exact_infeasible": 0,
+        "valid_and_optimal": 140
+      },
+      "widest": {
+        "returned": 200,
+        "valid_within_H": 140,
+        "too_long": 60,
+        "too_long_but_exact_feasible": 54,
+        "too_long_and_exact_infeasible": 6,
+        "valid_and_optimal": 140
+      }
+    },
+    {
+      "setting": "H=6",
+      "requests": 200,
+      "exact_accepted": 200,
+      "median_nodes_within_H": 50.0,
+      "n": 50,
+      "filter": {
+        "returned": 200,
+        "valid_within_H": 189,
+        "too_long": 11,
+        "too_long_but_exact_feasible": 11,
+        "too_long_and_exact_infeasible": 0,
+        "valid_and_optimal": 189
+      },
+      "widest": {
+        "returned": 200,
+        "valid_within_H": 189,
+        "too_long": 11,
+        "too_long_but_exact_feasible": 11,
+        "too_long_and_exact_infeasible": 0,
+        "valid_and_optimal": 189
+      }
+    },
+    {
+      "setting": "n=100, H=4",
+      "requests": 200,
+      "exact_accepted": 171,
+      "median_nodes_within_H": 91.0,
+      "n": 100,
+      "filter": {
+        "returned": 171,
+        "valid_within_H": 111,
+        "too_long": 60,
+        "too_long_but_exact_feasible": 60,
+        "too_long_and_exact_infeasible": 0,
+        "valid_and_optimal": 111
+      },
+      "widest": {
+        "returned": 200,
+        "valid_within_H": 109,
+        "too_long": 91,
+        "too_long_but_exact_feasible": 62,
+        "too_long_and_exact_infeasible": 29,
+        "valid_and_optimal": 109
+      }
+    },
+    {
+      "setting": "R=100, H=4",
+      "requests": 200,
+      "exact_accepted": 192,
+      "median_nodes_within_H": 49.0,
+      "n": 50,
+      "filter": {
+        "returned": 194,
+        "valid_within_H": 124,
+        "too_long": 70,
+        "too_long_but_exact_feasible": 68,
+        "too_long_and_exact_infeasible": 2,
+        "valid_and_optimal": 124
+      },
+      "widest": {
+        "returned": 200,
+        "valid_within_H": 124,
+        "too_long": 76,
+        "too_long_but_exact_feasible": 68,
+        "too_long_and_exact_infeasible": 8,
+        "valid_and_optimal": 124
+      }
+    }
+  ],
+  "checks": {
+    "timed_requests": 2400,
+    "baseline_requests": 1000,
+    "exact_method_disagreements": 0,
+    "frozen_solver_disagreements": 0,
+    "note": "Any disagreement raises an error, so a completed run has none."
+  }
+}

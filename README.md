@@ -25,6 +25,12 @@ python tools/verify_results.py --results results/full_2026-11-14
 # Estimate runtime on your computer, then reproduce the full study.
 python full_evaluation.py --mode pilot --out reproduced_pilot
 python full_evaluation.py --mode full --out reproduced_results
+
+# Confirm your reproduced outcomes match the recorded ones exactly.
+python tools/compare_runs.py results/full_2026-11-14 reproduced_results
+
+# Reproduce the extension study (about one minute).
+python extension_study.py --mode full --out reproduced_extensions
 ```
 
 The full run keeps **11 settings × 10 seeds × 20 requests = 2,200 combinations**.
@@ -61,6 +67,26 @@ For example, volume 200 at rate 10 takes 20 time units.
 See the [complete results](results/full_2026-11-14/README.md) for all settings,
 plots, uncertainty summaries, and limitations.
 
+## What the extension study added
+
+A follow-up on November 15 answers four questions the main study left open. It
+lives in `extension_study.py`, so the four hashed main-study sources are unchanged.
+
+- **Heuristics miss feasible requests.** At the default, a reachable-node filter
+  followed by an unconstrained search returned a route longer than `H` for 54 of
+  its 194 answers; the exact method served all 54 within `H`. Finding the widest
+  route and rejecting it when too long fails the same way.
+- **The BFS advantage depends on the few rate levels.** With 18–20 capped levels
+  instead of 4, the paired DP/BFS runtime ratio fell from 1.31 to 0.96.
+- **Pruning hides the quadratic window count.** With the booking load held fixed,
+  raising `K` from 10 to 80–90 took unpruned DP from 2.5 ms to 145 ms, while pruned
+  DP examined a median of 9 of 3,486 windows.
+- **An early-stopping DP closes the gap.** `dp_frontier` stayed within about 8% of
+  BFS in every setting and was faster at `H=2` and at `n=400`.
+
+See the [extension results](results/extensions_2026-11-15/README.md). The filter
+is this project's reading of the hop handling in Balman et al., not their code.
+
 ## Find the code and explanations
 
 | File or folder | Purpose |
@@ -68,13 +94,15 @@ plots, uncertainty summaries, and limitations.
 | `reservation_solver.py` | Refined exact DP and threshold/BFS solvers. |
 | `workloads.py` | Feasible background reservations and independent capacity audits. |
 | `full_evaluation.py` | Timing pilot, full study, checkpoints, and summaries. |
-| `tests/` | Oracle, boundary, pruning, conservation, and design checks. |
+| `extension_study.py` | Heuristic baselines, finer rates, isolated `K`, larger graphs, early-stopping DP. |
+| `tests/` | Oracle, boundary, pruning, conservation, design, and extension checks. |
 | `tools/verify_results.py` | Rebuilds schedules and checks recorded reservations. |
 | `tools/analyze_results.py` | Paired-cohort analysis and untimed window diagnostics. |
+| `tools/compare_runs.py` | Checks a reproduced main study against the recorded outcomes. |
+| `tools/summarize_extensions.py` | Writes the extension results README from its summary. |
 | [Algorithm explanation](docs/ALGORITHM.md) | Steps, correctness reasoning, and bounds. |
 | [Experiment protocol](docs/EXPERIMENTS.md) | Factor ranges, seeds, measurements, and reproduction. |
-| [Updated Report 2](reports/progress_report_2.md) | Report content, also delivered as a Word document. |
-| [First research-paper draft](reports/research_paper_draft.md) | IEEE-style paper based on the frozen full study, also delivered in Word. |
+| [First research-paper draft](reports/research_paper_draft.md) | IEEE-style paper based on the frozen full study. It predates the extension study. |
 
 The unchanged `reference_experiment.py` and root-level `results.json`,
 `pilot.csv`, `K_pilot.csv`, and `deterministic.csv` preserve the **initial pilot**.
@@ -90,7 +118,8 @@ python tools/build_report.py --output generated/CSC500_Progress2_Report_Cyril_Mm
 python tools/build_paper.py --output generated/CSC500_Research_Paper_Draft_Cyril_Mmojekwu.docx
 ```
 
-The paper builder checks the archived source hashes, reads the saved results,
+The report builder reads both result directories and writes Progress Report 2,
+including the extension results. The paper builder checks the archived source hashes, reads the saved results,
 and regenerates its three figures. It does not run new experiments. The draft
 includes related work, both algorithms, correctness reasoning, all eleven
 settings, limitations, and an AI-use statement. Instructor feedback and the

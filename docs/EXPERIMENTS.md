@@ -139,3 +139,37 @@ does not isolate event-count complexity. Shared virtual CPU measurements and
 Python allocation tracing do not establish production performance. The code
 models no setup delay, uncertain capacity, interrupted transfers, variable-rate
 transfers, or competing newly admitted queries.
+
+## Extension study (November 15)
+
+`extension_study.py` follows up on two of the boundaries above and adds two
+comparisons. It reuses the seeds, endpoint pairs, `D = 200`, `H = 4`, and the
+warm-up plus three rotated timed calls. It does not modify the four hashed
+main-study sources. Every request is solved by `dp`, `bfs`, `dp_frontier`, and
+the frozen solver; any disagreement stops the run.
+
+| Experiment | What changes | What it answers |
+| --- | --- | --- |
+| `baselines` | Reachable-node filter and widest-then-reject, untimed | How often do non-exact hop treatments return a route longer than `H`? |
+| `rate_levels` | Link rates from integers 10–40, booking rates from 1–20 | Does BFS stay ahead with many capacity levels? |
+| `events` | 100 bookings with start times in steps of 10, 5, 2, 1 | How does cost grow with `K` at a fixed booking load? |
+| `scale` | `n` = 100, 200, 400 | Larger graphs than the main study |
+| `hops` | `H` = 2 and 49 | The early-stopping DP at both extremes |
+
+`dp_frontier` keeps the best bottleneck over walks of at most `h` edges, expands
+only vertices whose label improved in the previous layer, and stops when a layer
+improves nothing. It is exact for the same reason as the hop-layer DP.
+
+The reachable-node filter keeps nodes within `H` physical hops of the source and
+then runs the unconstrained search. It is this project's reading of the hop
+handling described by Balman et al., not their implementation.
+
+```bash
+python extension_study.py --mode quick --out reproduced_extensions_quick
+python extension_study.py --mode full --out reproduced_extensions
+python tools/summarize_extensions.py --results reproduced_extensions
+```
+
+Limits: the fine-rate workload also has lower utilization than the default, the
+extension ran on a different machine and Python version than the main study, and
+graphs remain synthetic.
