@@ -1,0 +1,16 @@
+{
+  "source": "User-supplied System About screenshot and the original run manifest",
+  "device_model": "Dell Latitude 5440",
+  "processor": "13th Gen Intel Core i5-1345U",
+  "reported_processor_clock_GHz": 1.6,
+  "installed_RAM_GB": 16.0,
+  "usable_RAM_GB": 15.7,
+  "RAM_speed_MT_per_second": 3200,
+  "system_type": "64-bit operating system, x64-based processor",
+  "logical_cpus_reported_by_manifest": 12,
+  "python": "3.12.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processes": 1,
+  "started_local": "2026-11-16T22:31:57.041493-08:00",
+  "wall_seconds": 206.4
+}

@@ -196,7 +196,7 @@ Seven pipeline tests include 45 further cases comparing the refined methods, the
 
 ### C Measurements and metrics
 
-The recorded run used CPython 3.12.14, Linux x86-64, and an Intel Xeon Platinum 8573C virtual CPU, with one process. These are ChatGPT workspace measurements rather than measurements from the student’s laptop. Each method receives one warm-up, three interleaved timed calls, and one separate warmed allocation call per query. Method order rotates across seed, query, and repeat. Runtime uses the median of the three calls, with perf_counter_ns as the clock. Across the study there are 19,800 timed calls and 6,600 separate allocation calls.
+The recorded run used CPython 3.12.14, Linux x86-64, and an Intel Xeon Platinum 8573C virtual CPU, with one process. These main-study measurements were recorded in the initial ChatGPT workspace; the later local extension run is documented separately. Each method receives one warm-up, three interleaved timed calls, and one separate warmed allocation call per query. Method order rotates across seed, query, and repeat. Runtime uses the median of the three calls, with perf_counter_ns as the clock. Across the study there are 19,800 timed calls and 6,600 separate allocation calls.
 
 Generation, normalization, input audits, and memory tracing are outside the timed region. Window updates, method-specific structures, path search, reconstruction, and exact arithmetic are inside. Memory uses a fresh tracemalloc session [7] around the separate solver call, reporting its peak additional traced Python allocations in KiB. Inputs are already allocated. This metric excludes input storage and is neither process RSS nor total RAM. The BFS implementation constructs adjacency inside the measured call; reusing it could change both comparisons.
 
@@ -290,7 +290,9 @@ The private project repository [9] contains the source, tests, protocol, archive
 
 ## AI Assistance Statement
 
-I used ChatGPT to assist with algorithm explanation and refinement, implementation, experiment execution, verification, analysis, documentation, literature checking, and drafting. Measurements were executed in its workspace on November 14, 2026. This first paper draft uses those saved results and adds no new measured experiment. I remain responsible for reviewing the source and cited work, understanding and defending the reasoning, checking the draft, and following the instructor’s AI-use permissions. 
+I used ChatGPT and Claude during this project to clarify the assignment requirements, understand and refine the algorithms and correctness argument, and discuss experimental design and results. Their assistance also included code development, initial experiment execution, analysis, and drafting and revising report text. I am responsible for understanding and explaining the methods, reviewing the code and results, and the final submission.
+
+I ran the full extension study on my computer on November 16, 2026 using python extension_study.py --mode full --out reproduced_extensions. It used CPython 3.12.2 on 64-bit Windows 11, a Dell Latitude 5440 with an Intel Core i5-1345U and 16 GB RAM, and completed in 206.4 seconds. The 2,400 timed-request outcomes and 1,000 heuristic-baseline records match the archived extension study apart from timing measurements. The tables and figures in this draft retain the November 14 main-study measurements.
 
 ## References
 

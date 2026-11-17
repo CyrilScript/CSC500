@@ -173,3 +173,19 @@ python tools/summarize_extensions.py --results reproduced_extensions
 Limits: the fine-rate workload also has lower utilization than the default, the
 extension ran on a different machine and Python version than the main study, and
 graphs remain synthetic.
+
+## Local extension reproduction
+
+The full extension study was reproduced locally on November 16, 2026 using
+CPython 3.12.2 on 64-bit Windows 11, a Dell Latitude 5440 with an Intel
+Core i5-1345U and 16 GB RAM. The run took 206.4 seconds and retained all
+12 timed settings and five heuristic-baseline settings, seeds 0–9, and
+20 queries per setting and seed. The archive contains 2,400 timed-request
+rows and 1,000 baseline rows. All non-timing CSV fields and the four
+source hashes match the archived extension study.
+
+See [the local run notes](../reproduced_extensions/README.md) for the
+hardware details, local timing table, and saved comparison. The original
+main-study and extension measurements retain their original execution
+environments. The extension pipeline does not collect memory measurements;
+the main-study memory table is not a measurement of this laptop.
