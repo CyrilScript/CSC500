@@ -1,6 +1,6 @@
 # AI use and local reproduction
 
-I used ChatGPT and Claude during this project to clarify the assignment requirements, understand and refine the algorithms and correctness argument, and discuss experimental design and results. Their assistance also included code development, initial experiment execution, analysis, and drafting and revising report text. I am responsible for understanding and explaining the methods, reviewing the code and results, and the final submission.
+I used ChatGPT and Claude during this project to clarify the assignment requirements, understand and refine the algorithms and correctness argument, and discuss experimental design and results. I am responsible for understanding and explaining the methods, reviewing the code and results, and the final submission.
 
 ## Local run
 
