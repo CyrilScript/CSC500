@@ -1,0 +1,34 @@
+{
+  "mode": "full",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "queries_per_setting_and_seed": 20,
+  "environment": {
+    "python": "3.12.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpus": 12,
+    "processes": 1,
+    "started_utc": "2026-11-17T06:31:57.041493+00:00"
+  },
+  "timing": "perf_counter_ns; one warm-up, three timed calls with rotated method order, median per query",
+  "timed_scope": "whole solve call including adjacency construction for bfs and dp_frontier; generation, audits, and validation excluded",
+  "unpruned_scope": "events experiment only, first five queries per seed, one call each",
+  "source_sha256": {
+    "reference_experiment.py": "e6bd1a2e784c9046241a0729291c1950ce7e950246d64a27524ad50b2f17ee43",
+    "reservation_solver.py": "b1d46c2302dae744a601af779e5e43ed96c189991668c3d4408e41de5bc93ade",
+    "workloads.py": "2cdfd7bdce8d4182745700ff3aa923ee998f501aec10941dc4883bb6cc5bd009",
+    "extension_study.py": "5ec43b6c37e42136932d34f760ddc3c6836bb465fd05b20addf0dd503da3352a"
+  },
+  "wall_seconds": 206.4
+}
