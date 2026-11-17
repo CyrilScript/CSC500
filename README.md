@@ -29,7 +29,7 @@ python full_evaluation.py --mode full --out reproduced_results
 # Confirm your reproduced outcomes match the recorded ones exactly.
 python tools/compare_runs.py results/full_2026-11-14 reproduced_results
 
-# Reproduce the extension study (about one minute).
+# Reproduce the full extension study; runtime depends on your computer.
 python extension_study.py --mode full --out reproduced_extensions
 ```
 
@@ -87,6 +87,12 @@ lives in `extension_study.py`, so the four hashed main-study sources are unchang
 See the [extension results](results/extensions_2026-11-15/README.md). The filter
 is this project's reading of the hop handling in Balman et al., not their code.
 
+The [local reproduction](reproduced_extensions/README.md) was run by me on
+November 16 using CPython 3.12.2 on a Windows 11 Dell Latitude 5440
+(Core i5-1345U, 16 GB RAM). It completed in **206.4 seconds**. All 2,400
+timed-request outcomes and 1,000 heuristic-baseline records match the archived
+extension study apart from timings. Its measurements are kept in their own directory.
+
 ## Find the code and explanations
 
 | File or folder | Purpose |
@@ -102,28 +108,26 @@ is this project's reading of the hop handling in Balman et al., not their code.
 | `tools/summarize_extensions.py` | Writes the extension results README from its summary. |
 | [Algorithm explanation](docs/ALGORITHM.md) | Steps, correctness reasoning, and bounds. |
 | [Experiment protocol](docs/EXPERIMENTS.md) | Factor ranges, seeds, measurements, and reproduction. |
+| [Local extension reproduction](reproduced_extensions/README.md) | Laptop specifications, local measurements, and comparison with the archived run. |
 | [First research-paper draft](reports/research_paper_draft.md) | IEEE-style paper based on the frozen full study. It predates the extension study. |
 
 The unchanged `reference_experiment.py` and root-level `results.json`,
 `pilot.csv`, `K_pilot.csv`, and `deterministic.csv` preserve the **initial pilot**.
 The full study is under `results/full_2026-11-14/`, with separate hashes and records.
 
-Optional figure and Word-report rebuild tools need the packages pinned in
-`requirements-report.txt`. The main experiment pipeline does not need them:
+## Figures and paper draft
+
+To regenerate the main-study plots, install the optional plotting requirements:
 
 ```bash
 python -m pip install -r requirements-report.txt
 python tools/plot_results.py --results results/full_2026-11-14
-python tools/build_report.py --output generated/CSC500_Progress2_Report_Cyril_Mmojekwu.docx
-python tools/build_paper.py --output generated/CSC500_Research_Paper_Draft_Cyril_Mmojekwu.docx
 ```
 
-The report builder reads both result directories and writes Progress Report 2,
-including the extension results. The paper builder checks the archived source hashes, reads the saved results,
-and regenerates its three figures. It does not run new experiments. The draft
-includes related work, both algorithms, correctness reasoning, all eleven
-settings, limitations, and an AI-use statement. Instructor feedback and the
-course's final submission instructions still govern the final version.
+The paper draft is available as Markdown under `reports/`. It reports the
+November 14 main study; the extension results and local reproduction are
+documented separately. Instructor feedback and the course instructions govern
+the final submission.
 
 ## Scope
 
